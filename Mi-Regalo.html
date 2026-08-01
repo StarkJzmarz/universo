@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <style>
+        /* ESTILOS GENERALES Y FONDO ESPACIAL MEJORADO */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #050014;
+            /* Fondo con gradiente más profundo y estrellas pequeñas */
+            background-image: 
+                radial-gradient(circle at center, #8a3a00 0%, #300c00 15%, #0d0124 40%, #050014 100%), 
+                url('https://www.transparenttextures.com/patterns/stardust.png');
+            color: white;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* EFECTO DE ESTRELLAS ANIMADAS DE FONDO */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; /* Detrás de los GIFs */
+            pointer-events: none; /* Para que no interfiera con clics */
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: destello infinite alternate;
+        }
+
+        @keyframes destello {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 0.8; transform: scale(1.2); box-shadow: 0 0 5px white; }
+        }
+
+        /* PANTALLA DE INICIO */
+        #pantalla-inicio {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(20,0,30,0.95) 0%, rgba(0,0,0,1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+        }
+
+        .boton-empezar {
+            padding: 18px 40px;
+            font-size: 22px;
+            background: linear-gradient(45deg, #ff4d85, #ff7eb3);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 77, 133, 0.6);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .boton-empezar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 77, 133, 0.9);
+        }
+
+        #mensaje-error {
+            color: #ff7eb3;
+            font-size: 14px;
+            display: none;
+            text-align: center;
+            max-width: 80%;
+            font-family: sans-serif;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* ESTILOS PARA LOS "TE AMO" Y LOS GIFS */
+        #galaxia {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 10; /* Encima de las estrellas de fondo */
+        }
+
+        /* Centro brillante de la galaxia (Agujero negro luminoso) */
+        .centro-galaxia {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #ffea00 0%, #ff8c00 40%, transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 80px 40px rgba(255, 140, 0, 0.4);
+            animation: pulso-centro 4s infinite alternate;
+        }
+
+        @keyframes pulso-centro {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; box-shadow: 0 0 100px 50px rgba(255, 140, 0, 0.6); }
+        }
+
+        .elemento-espacial {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            /* Animación base de flotación */
+            animation: flotar 5s infinite ease-in-out alternate;
+        }
+
+        .elemento-espacial span {
+            font-size: 1.1rem; /* Un poco más pequeño para que quepan más */
+            text-shadow: 0 0 5px white, 0 0 10px #ff4d85, 0 0 15px #ff4d85;
+            margin-bottom: 5px;
+            font-weight: bold;
+            white-space: nowrap; /* Evita que el texto se rompa en dos líneas */
+        }
+
+        .elemento-espacial img {
+            width: 70px; /* Un poco más pequeño para no saturar */
+            height: 70px;
+            object-fit: cover;
+            border-radius: 50%; /* Hecho circular para que se vea más como planeta/estrella */
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background-color: rgba(255,255,255,0.1); 
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .elemento-espacial img:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(255, 77, 133, 0.8);
+        }
+
+        /* Variaciones de la animación para movimiento desfasado */
+        .delay-1 { animation-delay: 0.5s; animation-duration: 4.5s; }
+        .delay-2 { animation-delay: 1.2s; animation-duration: 5.5s; }
+        .delay-3 { animation-delay: 2s; animation-duration: 4s; }
+        .delay-4 { animation-delay: 0.8s; animation-duration: 6s; }
+        .delay-5 { animation-delay: 1.5s; animation-duration: 5.2s; }
+        .delay-6 { animation-delay: 2.5s; animation-duration: 4.8s; }
+
+        @keyframes flotar {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(5px) rotate(-1deg); }
+        }
+        
+        /* Control de volumen visible sutilmente abajo */
+        #control-audio {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        #control-audio:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REPRODUCTOR DE AUDIO -->
+    <audio id="musica-fondo" loop controls id="control-audio" style="display:none;">
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="pantalla-inicio">
+        <button class="boton-empezar" onclick="iniciarViaje()">Entrar a nuestro universo ✨</button>
+        <p id="mensaje-error">⚠️ No se pudo reproducir la música.<br>Recuerda que el archivo debe llamarse <b>cancion.mp3</b> y pesar más de 0 KB.</p>
+    </div>
+
+    <!-- EL ESPACIO INTERACTIVO -->
+    <!-- Contenedor para estrellitas generadas con JS -->
+    <div id="estrellas-fondo" class="stars"></div>
+
+    <div id="galaxia">
+        
+        <!-- CENTRO BRILLANTE -->
+        <div class="centro-galaxia"></div>
+
+        <!-- === CÍRCULO INTERNO (Más cerca del centro) === -->
+        
+        <!-- 1. ESPAÑOL -->
+        <div class="elemento-espacial" style="top: 30%; left: 35%;">
+            <span>Te Amo</span>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDkwYXRmZ2M1Yzl4dXByOHl2b3Fza2l4cnVsYnRpOXM0azRscGNtcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dnEdk09qJftEJv8YMC/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 2. INGLÉS -->
+        <div class="elemento-espacial delay-1" style="top: 35%; left: 55%;">
+            <span>I Love You</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTVtNDJyeXVhY2ttMGE1OHF5bDdhOG5scHZrNXl3eWxvcDdlM2h4ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mhluahiZhxUvRen6S6/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 3. ITALIANO -->
+        <div class="elemento-espacial delay-2" style="top: 60%; left: 40%;">
+            <span>Ti Amo</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTV6aXBmd3J4MmkweWVuczZvbTllYXBjaDIyczJ5bHViZXhxbmJuciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lUQcU8SW2jDPWbYrsi/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 4. FRANCÉS -->
+        <div class="elemento-espacial delay-3" style="top: 55%; left: 60%;">
+            <span>Je t'aime</span>
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzV3NnRjc3I2dzR1cGJoeWJuMWdqNjA5bDJ1b2Y5a2o5OXk5ZnF5ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/13V4HjgAOIhvDq/giphy.gif" alt="gif">
+        </div>
+
+
+        <!-- === CÍRCULO MEDIO === -->
+
+        <!-- 5. ALEMÁN -->
+        <div class="elemento-espacial delay-4" style="top: 20%; left: 50%;">
+            <span>Ich liebe dich</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHZsNDJ3NmxlZTQ0aXU3bXoyM3E0d2RmNWc3M2VvNmttcTE5NDI4OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8QbwUh40Hl96yMgvOx/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 6. COREANO -->
+        <div class="elemento-espacial delay-5" style="top: 45%; left: 20%;">
+            <span>Saranghae (사랑해)</span>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3djZTdseGl5YmVkeGJmM2I2cG40eDFqbnZnOTExcGRhNzZrb3E1NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zl7u48zLVFgLpRwq6f/giphy.gif" alt="gif">
+        </div>
+        
+        <!-- 7. JAPONÉS -->
+         <div class="elemento-espacial delay-6" style="top: 75%; left: 30%;">
+            <span>Aishiteru (愛してる)</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHo2OXlkMGtiZWczOTVlbHU5dGNpbmpqcWh1eXZpdjFpN2R1ZXhreiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7spY8XLVu5xRgmDais/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 8. PORTUGUÉS -->
+        <div class="elemento-espacial delay-1" style="top: 70%; left: 70%;">
+            <span>Eu te amo</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGNqdmt0OXFudndxenF0NGdyeGI5ODNldW1pbmtvenc0aG5qbW5peSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9XanOznJWDZU8e122R/giphy.gif" alt="gif">
+        </div>
+
+
+        <!-- === CÍRCULO EXTERNO === -->
+
+        <!-- 9. MANDARÍN -->
+        <div class="elemento-espacial delay-2" style="top: 15%; left: 25%;">
+            <span>Wǒ ài nǐ (我爱你)</span>
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaTY4cmR6c2s2NmhjZnhsdm95c2N1M3Jzd3o3emFucmIwaWlvcmRkMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UuzwffmvtBNGjYyEUe/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 10. RUSO -->
+        <div class="elemento-espacial delay-3" style="top: 10%; left: 75%;">
+            <span>Ya tebya lyublyu (Я тебя люблю)</span>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHdscDk3bmV5Y3pmdjQzam9mNHpqeGMzM2c3a3o5NW41emRpODFsNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8ihwyMgb8Rjy/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 11. GRIEGO -->
+        <div class="elemento-espacial delay-4" style="top: 85%; left: 15%;">
+            <span>S'agapo (Σ' αγαπώ)</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTk0cTBzc2JkZXkzOTBta2w2N205aHFpNWF6Z3ZiZjlhcnhoMGx0NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/URxQZPwB6OZW7sluwL/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 12. ÁRABE -->
+        <div class="elemento-espacial delay-5" style="top: 85%; left: 80%;">
+            <span>Ana uhibbuka (أنا أحبك)</span>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExamltZ2Z5YzhoNWxtc21tZW90YjM5dWhqNmtlb3Z3Y3psbXF1NTdhMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/K5ZjsClBQV2fDyFYAR/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 13. SUECO -->
+        <div class="elemento-espacial delay-6" style="top: 40%; left: 85%;">
+            <span>Jag älskar dig</span>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGlwNGMwZHo1NnM5MG56anMwejBvdGU3aGltajJsd3ExeHc5b3o5MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PoqwD8dUq49hLVChGZ/giphy.gif" alt="gif">
+        </div>
+
+        <!-- 14. POLACO -->
+        <div class="elemento-espacial" style="top: 55%; left: 5%;">
+            <span>Kocham cię</span>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmgxNXJwbHVqNTM4aDRtNWxleTYxZmh2czlobGt0amZybzh5Z3BtOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/onFDprGyJ1gOZ4CgOq/giphy.gif" alt="gif">
+        </div>
+
+        <!-- HINDI -->
+        <div class="elemento-espacial delay-1" style="top: 25%; left: 65%;">
+            <span>Main tumse pyaar karta hoon</span>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHFobjBjcHFvMzRlc2s0cncxOHNxZmNqNHUya2Vla242dWI4NWJjbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/6Ee25N9KcBPtSrJFVz/giphy.gif" alt="gif">
+        </div>
+
+        <!-- TURCO -->
+        <div class="elemento-espacial delay-2" style="top: 65%; left: 50%;">
+            <span>Seni seviyorum</span>
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHNhZDY2Z2t6MnVxdjQxaHV0dTF5ZWZoYWkxdm52eGdwb214ZTh1biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/AH7pqLZum99keTH6zT/giphy.gif" alt="gif">
+        </div>
+
+        <!-- HOLANDÉS -->
+        <div class="elemento-espacial delay-3" style="top: 35%; left: 15%;">
+            <span>Ik hou van je</span>
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWdxMHU1OGc0bTFvMWxsZGdxMGZ0YTkyeHo1NnN5MDhmamR1OWkxNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/M3Ai35VaoIka1ZjOzz/giphy.gif" alt="gif">
+        </div>
+
+        <!-- TAGALO / FILIPINO -->
+        <div class="elemento-espacial delay-4" style="top: 75%; left: 45%;">
+            <span>Mahal kita</span>
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZXFycHBwZnQ4YmtlZjB1eWRidXlmeGUzcW01ZjV3cHpibzRrM3QzaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/AwFPgAaBue7ziVRwfw/giphy.gif" alt="gif">
+        </div>
+
+        <!-- VIETNAMITA -->
+        <div class="elemento-espacial delay-5" style="top: 12%; left: 55%;">
+            <span>Anh yêu em</span>
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmdqcWpmdzNjaG9kc2M2YjNrZ3FtbXVhaXZ4bXZ1Nzk3NHdrdHlhaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cZv244iwUwgRN2NwJm/giphy.gif" alt="gif">
+        </div>
+
+        <!-- DANÉS -->
+        <div class="elemento-espacial delay-6" style="top: 48%; left: 90%;">
+            <span>Jeg elsker dig</span>
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnNxZTBzNWhxeG9qbHZrYm5jZW4xOThicm9yZnViNGVyejFwcmVwMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Y6LqLEI9TiPTRz5wv6/giphy.gif" alt="gif">
+        </div>
+
+        <!-- FINLANDÉS -->
+        <div class="elemento-espacial delay-1" style="top: 82%; left: 55%;">
+            <span>Minä rakastan sinua</span>
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExczN2aWI0M2w1MDk3d3g2ZTdzMmU1bHFpN3VqODlyc3M5dThxbW5reCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LjztXjyF60AVbfAFrF/giphy.gif" alt="gif">
+        </div>
+
+        <!-- IRLANDÉS -->
+        <div class="elemento-espacial delay-2" style="top: 28%; left: 82%;">
+            <span>Tá grá agam ort</span>
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYm5xMjhmeWJsMWJhazNqaDluc2QzeTV0cmI3a3VhcnM2MjZ0dnhhZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KWOFsAKdDq4vNo3x0Q/giphy.gif" alt="gif">
+        </div>
+
+        <!-- HÁNGARO -->
+        <div class="elemento-espacial delay-3" style="top: 62%; left: 12%;">
+            <span>Szeretlek</span>
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXY0eWtrbzN5cGNhbjJ3MXFtMjF2NWVkc2Y2OXplOGl1NnVjZWoyZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CEM16vbLBI2Y78lT9k/giphy.gif" alt="gif">
+        </div>
+
+        <!-- CHECO -->
+        <div class="elemento-espacial delay-4" style="top: 18%; left: 40%;">
+            <span>Miluji tě</span>
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3Q2dHpjZmJxbjNzb3AzYzQxdXd0ZmN0MHltcjQ0cmk1ZWtobmx0OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LqxcbUg4udre4OY8g7/giphy.gif" alt="gif">
+        </div>
+
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Generador de estrellas para el fondo
+        function crearEstrellas() {
+            const contenedor = document.getElementById('estrellas-fondo');
+            const cantidadEstrellas = 100; // Cantidad de estrellas
+
+            for (let i = 0; i < cantidadEstrellas; i++) {
+                const estrella = document.createElement('div');
+                estrella.classList.add('star');
+                
+                // Posición aleatoria
+                estrella.style.left = Math.random() * 100 + '%';
+                estrella.style.top = Math.random() * 100 + '%';
+                
+                // Tamaño aleatorio (entre 1px y 3px)
+                const size = Math.random() * 2 + 1;
+                estrella.style.width = size + 'px';
+                estrella.style.height = size + 'px';
+                
+                // Animación aleatoria
+                estrella.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                estrella.style.animationDelay = (Math.random() * 5) + 's';
+                
+                contenedor.appendChild(estrella);
+            }
+        }
+
+        // Llamar a la función al cargar
+        crearEstrellas();
+
+        function iniciarViaje() {
+            var musica = document.getElementById("musica-fondo");
+            
+            musica.style.display = "block";
+            musica.style.position = "absolute";
+            musica.style.bottom = "20px";
+            musica.style.left = "50%";
+            musica.style.transform = "translateX(-50%)";
+            musica.style.zIndex = "1000";
+
+            musica.play().then(function() {
+                var pantalla = document.getElementById("pantalla-inicio");
+                pantalla.style.opacity = "0";
+
+                setTimeout(function() {
+                    pantalla.style.display = "none";
+                    document.getElementById("galaxia").style.display = "block";
+                }, 1500); 
+            }).catch(function(error) {
+                document.getElementById("mensaje-error").style.display = "block";
+                
+                setTimeout(function() {
+                    var pantalla = document.getElementById("pantalla-inicio");
+                    pantalla.style.opacity = "0";
+                    setTimeout(function() {
+                        pantalla.style.display = "none";
+                        document.getElementById("galaxia").style.display = "block";
+                    }, 1500); 
+                }, 3000); 
+            });
+        }
+    </script>
+</body>
+</html>
